@@ -30,7 +30,14 @@ body {
   background-color: var(--bg-dark); /* Базовый темный цвет */
   
   /* Добавляем плавный градиент справа (фиолетовое свечение) */
-  background-image: radial-gradient(circle at 90% 50%, rgba(123, 92, 255, 0.15) 0%, transparent 50%);
+  background-image: 
+    /* Узор слева сверху */
+    radial-gradient(circle at 10% 20%, rgba(123, 92, 255, 0.08) 0%, transparent 40%),
+    /* Узор слева снизу */
+    radial-gradient(circle at 5% 80%, rgba(123, 92, 255, 0.06) 0%, transparent 35%),
+    /* Ваш текущий градиент справа */
+    radial-gradient(circle at 90% 50%, rgba(123, 92, 255, 0.15) 0%, transparent 50%);
+  
   background-repeat: no-repeat;
   background-attachment: fixed; /* Градиент остается на месте при скролле */
 
