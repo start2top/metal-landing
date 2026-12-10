@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>МеталлРесурс — приём металлолома в Оренбурге</title>
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/reset.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div class="nav-sentinel" aria-hidden="true"></div>
+  <header class="site-header">
+    <a class="logo" href="#hero">МеталлРесурс</a>
+    <a class="header-phone" href="tel:+74957804521">+7 (495) 780-45-21</a>
+    <a class="btn btn-primary" href="#contact-form">Сдать лом</a>
+  </header>
+
+  <main>
+    <section id="hero" class="hero">
+        <!-- Фоновое видео -->
+        <video autoplay muted loop playsinline class="hero-video">
+          <source src="assets/vid/metal_scrap.mp4" type="video/mp4">
+        </video>
+        
+        <!-- Затемняющий слой -->
+        <div class="hero-overlay"></div>
+  
+        <!-- Контент (ВОТ СЮДА МЫ ВСЁ ОБЕРНУЛИ) -->
+        <div class="hero-content">
+          <h1 class="reveal">Сдайте металлолом сегодня — получите деньги сразу</h1>
+          <p class="hero-subtitle reveal">Принимаем медь, алюминий, латунь и чёрный металл по честной цене. Взвесим при вас, заплатим наличными или на карту и бесплатно вывезем крупную партию.</p>
+          <div class="hero-actions reveal">
+            <a class="btn btn-primary" href="#prices">Смотреть цены</a>
+            <a class="btn btn-secondary" href="#contact-form">Оставить заявку</a>
+          </div>
+        </div>
+      </section>
+
+    <section id="prices" class="prices">
+      <h2 class="reveal">Актуальные цены на лом</h2>
+      <p class="section-lead reveal">Цена за килограмм. Итоговая сумма зависит от объёма и засоренности — точный расчёт делаем на весах.</p>
+      <div class="price-grid">
+        <article class="price-card reveal">
+          <h3 class="price-name">Медь</h3>
+          <p class="price-value">680 ₽<span class="price-unit">/кг</span></p>
+          <p class="price-note">Кабель, шина, стружка. Выше цена за чистую медь без изоляции.</p>
+        </article>
+        <article class="price-card reveal">
+          <h3 class="price-name">Алюминий</h3>
+          <p class="price-value">125 ₽<span class="price-unit">/кг</span></p>
+          <p class="price-note">Профиль, банки, литьё, электротехнический лом.</p>
+        </article>
+        <article class="price-card reveal">
+          <h3 class="price-name">Латунь</h3>
+          <p class="price-value">420 ₽<span class="price-unit">/кг</span></p>
+          <p class="price-note">Смесители, радиаторы, стружка и лом сантехники.</p>
+        </article>
+        <article class="price-card reveal">
+          <h3 class="price-name">Железо</h3>
+          <p class="price-value">22 ₽<span class="price-unit">/кг</span></p>
+          <p class="price-note">Чёрный металл: арматура, трубы, станки, бытовой лом.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="features" class="features">
+      <h2 class="reveal">Почему сдают нам</h2>
+      <div class="feature-grid">
+        <article class="feature-card reveal">
+          <h3>Честный вес</h3>
+          <p>Взвешиваем на поверенных весах при вас. Без скрытых вычетов, «усушки» и занижения массы.</p>
+        </article>
+        <article class="feature-card reveal">
+          <h3>Быстрая оплата</h3>
+          <p>Деньги сразу после взвешивания: наличные или перевод на карту. Никаких отсрочек и ожидания.</p>
+        </article>
+        <article class="feature-card reveal">
+          <h3>Бесплатный вывоз</h3>
+          <p>Заберём лом своим транспортом по Оренбургу и области. Вывоз бесплатно от 300 кг.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="how-it-works" class="how-it-works">
+      <h2 class="reveal">Как это работает</h2>
+      <ol class="step-list">
+        <li class="step-card reveal">
+          <span class="step-number">1</span>
+          <h3>Оставьте заявку</h3>
+          <p>Позвоните или заполните форму. Назовём ориентир по цене и согласуем удобное время.</p>
+        </li>
+        <li class="step-card reveal">
+          <span class="step-number">2</span>
+          <h3>Привезите лом</h3>
+          <p>Приезжайте на пункт приёма или закажите вывоз. Разгрузим и взвесим вместе с вами.</p>
+        </li>
+        <li class="step-card reveal">
+          <span class="step-number">3</span>
+          <h3>Получите оплату</h3>
+          <p>Рассчитаемся на месте: наличными или на карту. Документы оформим сразу.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section id="contact-form" class="contact-form">
+      <h2 class="reveal">Оставьте заявку</h2>
+      <p class="section-lead reveal">Перезвоним в течение 15 минут, уточним объём и скажем, сколько вы получите.</p>
+      <form class="form reveal" action="#" method="post">
+        <div class="form-field">
+          <label class="form-label" for="name">Имя</label>
+          <input class="form-input" type="text" id="name" name="name" placeholder="Как к вам обращаться" required>
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="phone">Телефон</label>
+          <input class="form-input" type="tel" id="phone" name="phone" placeholder="+7 (___) ___-__-__" required>
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="scrap">Что сдаёте?</label>
+          <textarea class="form-textarea" id="scrap" name="scrap" rows="4" placeholder="Например: медь, около 80 кг, кабель в изоляции" required></textarea>
+        </div>
+        <button class="btn btn-primary" type="submit">Отправить заявку</button>
+      </form>
+    </section>
+
+    <section id="contacts" class="contacts">
+      <h2 class="reveal">Контакты</h2>
+      <div class="contact-info reveal">
+        <p class="contact-address">
+          <span class="contact-label">Адрес</span>
+          г. Оренбург, ул. Промышленная, д. 14, стр. 2
+        </p>
+        <p class="contact-hours">
+          <span class="contact-label">Режим работы</span>
+          Ежедневно с 8:00 до 20:00
+        </p>
+        <p class="contact-phone">
+          <span class="contact-label">Телефон</span>
+          <a href="tel:+74957804521">+7 (495) 780-45-21</a>
+        </p>
+      </div>
+      <div class="map-placeholder reveal" role="img" aria-label="Карта проезда">
+        Здесь будет карта Яндекс
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 МеталлРесурс. Приём и переработка металлолома в Оренбурге и области.</p>
+  </footer>
+  <script>
+    (function () {
+      var header = document.querySelector(".site-header");
+      var sentinel = document.querySelector(".nav-sentinel");
+      var revealEls = document.querySelectorAll(".reveal");
+
+      if (!("IntersectionObserver" in window)) {
+        revealEls.forEach(function (el) {
+          el.classList.add("is-visible");
+        });
+        return;
+      }
+
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.target === sentinel) {
+            header.classList.toggle("is-scrolled", !entry.isIntersecting);
+            return;
+          }
+
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0 });
+
+      if (sentinel) {
+        observer.observe(sentinel);
+      }
+
+      revealEls.forEach(function (el) {
+        observer.observe(el);
+      });
+    })();
+  </script>
+</body>
+</html>
