@@ -99,6 +99,39 @@
     background: rgba(255, 255, 255, 0.03);
     transition: background-color 0.3s ease-in-out, border-color 0.3s ease-in-out, backdrop-filter 0.3s ease-in-out;
   }
+/* =========================================
+   НАВИГАЦИЯ В ШАПКЕ (ЦЕНТРИРОВАНИЕ)
+   ========================================= */
+   .nav-links {
+    /* Абсолютное позиционирование для идеального центра */
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    
+    display: flex;
+    gap: 24px;
+  }
+  
+  .nav-links a {
+    color: var(--text-body);
+    font-size: 0.95rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: color 0.3s ease;
+  }
+  
+  .nav-links a:hover {
+    color: var(--text-accent);
+  }
+
+/* =========================================
+   АДАПТИВ ДЛЯ ШАПКИ (СКРЫТИЕ НАВИГАЦИИ)
+   ========================================= */
+@media (max-width: 1024px) {
+  .nav-links {
+    display: none; /* Скрываем ссылки на планшетах и телефонах */
+  }
+}
   
   /* Шапка при скролле (добавляется через JS) */
   .site-header.is-scrolled {
@@ -504,40 +537,46 @@
     .price-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   
-  /* Мобильные */
-  @media (max-width: 768px) {
-    h1 { font-size: 2.25rem; }
-    h2 { font-size: 1.75rem; }
-    h3 { font-size: 1.25rem; }
-    body { font-size: 1rem; }
-  
-    .site-header {
-      top: 10px;
-      gap: 10px;
-      width: calc(100% - 20px);
-      padding: 8px 8px 8px 16px;
-    }
-  
-    .header-phone { display: none; }
-    .logo { font-size: 1rem; }
-  
-    .site-header .btn { padding: 10px 16px; font-size: 0.875rem; }
-  
-    .hero { padding: 120px 16px 48px; }
-  
-    .hero::before {
-      width: 420px;
-      height: 420px;
-      top: -120px;
-    }
-  
-    .hero-subtitle { margin-top: 16px; font-size: 1rem; }
-  
-    .hero-actions {
-      flex-direction: column;
-      align-items: stretch;
-      margin-top: 28px;
-    }
+    /* Мобильные */
+    @media (max-width: 768px) {
+      h1 { font-size: 2.25rem; }
+      h2 { font-size: 1.75rem; }
+      h3 { font-size: 1.25rem; }
+      body { font-size: 1rem; }
+    
+      .site-header {
+        top: 10px;
+        width: calc(100% - 20px);
+        padding: 8px 16px; /* Сделал отступы симметричными (сверху/снизу 8, слева/справа 16) */
+        justify-content: space-between; /* РАСТАЛКИВАЕТ ЛОГО И КНОПКУ ПО КРАЯМ */
+        gap: 0; /* Убрал gap, чтобы space-between работал идеально */
+      }
+    
+      .header-phone { display: none; }
+      .logo { font-size: 1rem; }
+    
+      /* Убедимся, что кнопка не прилипает */
+      .site-header .btn { 
+        padding: 10px 16px; 
+        font-size: 0.875rem; 
+        margin-left: 0; 
+      }
+    
+      .hero { padding: 120px 16px 48px; }
+    
+      .hero::before {
+        width: 420px;
+        height: 420px;
+        top: -120px;
+      }
+    
+      .hero-subtitle { margin-top: 16px; font-size: 1rem; }
+    
+      .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+        margin-top: 28px;
+      }
   
     .prices, .features, .how-it-works, .contact-form, .contacts, .site-footer {
       width: min(var(--max-width), calc(100% - 32px));
