@@ -446,6 +446,8 @@
     padding: 8px 8px 8px 0;
   }
   
+  .contact-address { font-style: normal; }
+
   .contact-label {
     display: block;
     margin-bottom: 4px;

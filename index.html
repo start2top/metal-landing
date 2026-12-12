@@ -4,6 +4,41 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>МеталлРесурс — приём металлолома в Оренбурге</title>
+  <meta name="description" content="Приём металлолома в Оренбурге: медь, алюминий, латунь и чёрный металл. Честный вес, оплата сразу, бесплатный вывоз от 300 кг.">
+  <meta name="geo.region" content="RU-ORE">
+  <meta name="geo.placename" content="Оренбург">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="МеталлРесурс — приём металлолома в Оренбурге">
+  <meta property="og:description" content="Приём металлолома в Оренбурге: медь, алюминий, латунь и чёрный металл. Честный вес, оплата сразу, бесплатный вывоз от 300 кг.">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="МеталлРесурс — приём металлолома в Оренбурге">
+  <meta name="twitter:description" content="Приём металлолома в Оренбурге: медь, алюминий, латунь и чёрный металл. Честный вес, оплата сразу, бесплатный вывоз от 300 кг.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "RecyclingCenter",
+    "name": "МеталлРесурс",
+    "description": "Приём металлолома в Оренбурге: медь, алюминий, латунь и чёрный металл. Честный вес, оплата сразу, бесплатный вывоз от 300 кг.",
+    "telephone": "+74957804521",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "ул. Промышленная, д. 14, стр. 2",
+      "addressLocality": "Оренбург",
+      "addressCountry": "RU"
+    },
+    "openingHoursSpecification": {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+      "opens": "08:00",
+      "closes": "20:00"
+    },
+    "areaServed": {
+      "@type": "AdministrativeArea",
+      "name": "Оренбург и Оренбургская область"
+    }
+  }
+  </script>
   <script>document.documentElement.classList.add("js");</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,7 +57,7 @@
     <a class="logo" href="#hero">МеталлРесурс</a>
     
     <!-- Навигация по центру (скроется на мобильных) -->
-    <nav class="nav-links">
+    <nav class="nav-links" aria-label="Разделы страницы">
       <a href="#prices">Цены</a>
       <a href="#features">Преимущества</a>
       <a href="#contacts">Контакты</a>
@@ -33,9 +68,9 @@
   </header>
 
   <main>
-    <section id="hero" class="hero">
+    <section id="hero" class="hero" aria-labelledby="hero-heading">
         <!-- Фоновое видео -->
-        <video autoplay muted loop playsinline class="hero-video">
+        <video autoplay muted loop playsinline class="hero-video" aria-hidden="true">
           <source src="assets/vid/metal_scrap.mp4" type="video/mp4">
         </video>
         
@@ -44,7 +79,7 @@
   
         <!-- Контент (ВОТ СЮДА МЫ ВСЁ ОБЕРНУЛИ) -->
         <div class="hero-content">
-          <h1 class="reveal">Сдайте металлолом сегодня — получите деньги сразу</h1>
+          <h1 id="hero-heading" class="reveal">Сдайте металлолом сегодня — получите деньги сразу</h1>
           <p class="hero-subtitle reveal">Принимаем медь, алюминий, латунь и чёрный металл по честной цене. Взвесим при вас, заплатим наличными или на карту и бесплатно вывезем крупную партию.</p>
           <div class="hero-actions reveal">
             <a class="btn btn-primary" href="#prices">Смотреть цены</a>
@@ -53,8 +88,8 @@
         </div>
       </section>
 
-    <section id="prices" class="prices">
-      <h2 class="reveal">Актуальные цены на лом</h2>
+    <section id="prices" class="prices" aria-labelledby="prices-heading">
+      <h2 id="prices-heading" class="reveal">Актуальные цены на лом</h2>
       <p class="section-lead reveal">Цена за килограмм. Итоговая сумма зависит от объёма и засоренности — точный расчёт делаем на весах.</p>
       <div class="price-grid">
         <article class="price-card reveal">
@@ -80,8 +115,8 @@
       </div>
     </section>
 
-    <section id="features" class="features">
-      <h2 class="reveal">Почему сдают нам</h2>
+    <section id="features" class="features" aria-labelledby="features-heading">
+      <h2 id="features-heading" class="reveal">Почему сдают нам</h2>
       <div class="feature-grid">
         <article class="feature-card reveal">
           <h3>Честный вес</h3>
@@ -98,8 +133,8 @@
       </div>
     </section>
 
-    <section id="how-it-works" class="how-it-works">
-      <h2 class="reveal">Как это работает</h2>
+    <section id="how-it-works" class="how-it-works" aria-labelledby="how-heading">
+      <h2 id="how-heading" class="reveal">Как это работает</h2>
       <ol class="step-list">
         <li class="step-card reveal">
           <span class="step-number">1</span>
@@ -119,8 +154,8 @@
       </ol>
     </section>
 
-    <section id="contact-form" class="contact-form">
-      <h2 class="reveal">Оставьте заявку</h2>
+    <section id="contact-form" class="contact-form" aria-labelledby="contact-form-heading">
+      <h2 id="contact-form-heading" class="reveal">Оставьте заявку</h2>
       <p class="section-lead reveal">Перезвоним в течение 15 минут, уточним объём и скажем, сколько вы получите.</p>
       <form class="form reveal" action="#" method="post">
         <div class="form-field">
@@ -139,13 +174,13 @@
       </form>
     </section>
 
-    <section id="contacts" class="contacts">
-      <h2 class="reveal">Контакты</h2>
+    <section id="contacts" class="contacts" aria-labelledby="contacts-heading">
+      <h2 id="contacts-heading" class="reveal">Контакты</h2>
       <div class="contact-info reveal">
-        <p class="contact-address">
+        <address class="contact-address">
           <span class="contact-label">Адрес</span>
           г. Оренбург, ул. Промышленная, д. 14, стр. 2
-        </p>
+        </address>
         <p class="contact-hours">
           <span class="contact-label">Режим работы</span>
           Ежедневно с 8:00 до 20:00
@@ -160,6 +195,7 @@
       <div class="map-container reveal">
         <iframe 
           src="https://yandex.ru/map-widget/v1/?um=constructor%3A6a638e8e6c7940e5189385213c83cde2d9a31734470a78990c608a65d7e06f32&amp;source=constructor" 
+          title="Пункт приёма МеталлРесурс на карте"
           width="100%" 
           height="100%" 
           frameborder="0" 
