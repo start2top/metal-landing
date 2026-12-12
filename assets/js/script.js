@@ -12,7 +12,8 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
       const targetElement = document.querySelector(targetId);
       
       if (targetElement) {
-        const headerOffset = 0; // Высота шапки
+        const header = document.querySelector('.site-header');
+        const headerOffset = header ? Math.ceil(header.getBoundingClientRect().bottom) + 12 : 0;
         const elementPosition = targetElement.getBoundingClientRect().top;
         // Высчитываем позицию с учетом текущего скролла и высоты шапки
         const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
