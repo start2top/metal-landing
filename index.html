@@ -29,7 +29,7 @@
     </nav>
   
     <a class="header-phone" href="tel:+74957804521">+7 (495) 780-45-21</a>
-    <a class="btn btn-primary" href="#contact-form">Сдать лом</a>
+    <button class="btn btn-primary" type="button" data-open-modal="scrap-modal">Сдать лом</button>
   </header>
 
   <main>
@@ -172,6 +172,32 @@
   <footer class="site-footer">
     <p>© 2026 МеталлРесурс. Приём и переработка металлолома в Оренбурге и области.</p>
   </footer>
+  <dialog class="modal" id="scrap-modal" aria-labelledby="scrap-modal-title">
+    <button class="modal-close" type="button" data-modal-close aria-label="Закрыть">
+      <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
+        <path d="M5 5l10 10M15 5L5 15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+    </button>
+    <div class="modal-body">
+      <h2 id="scrap-modal-title">Сдать лом</h2>
+      <p class="section-lead">Перезвоним в течение 15 минут, уточним объём и скажем, сколько вы получите.</p>
+      <form class="form modal-form" action="#" method="post">
+        <div class="form-field">
+          <label class="form-label" for="modal-name">Имя</label>
+          <input class="form-input" type="text" id="modal-name" name="name" placeholder="Как к вам обращаться" required>
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="modal-phone">Телефон</label>
+          <input class="form-input" type="tel" id="modal-phone" name="phone" placeholder="+7 (___) ___-__-__" required>
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="modal-scrap">Что сдаёте?</label>
+          <textarea class="form-textarea" id="modal-scrap" name="scrap" rows="4" placeholder="Например: медь, около 80 кг, кабель в изоляции" required></textarea>
+        </div>
+        <button class="btn btn-primary" type="submit">Отправить заявку</button>
+      </form>
+    </div>
+  </dialog>
   <script src="assets/js/script.js"></script>
 </body>
 </html>

@@ -29,3 +29,79 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
       }
     });
   });
+
+// =========================================
+// 3. МОДАЛЬНОЕ ОКНО «СДАТЬ ЛОМ»
+// =========================================
+const scrapModal = document.getElementById('scrap-modal');
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const MODAL_ANIMATION_MS = 400;
+let scrapModalClosing = false;
+
+function openScrapModal() {
+  if (!scrapModal || scrapModal.open) return;
+
+  scrapModal.showModal();
+  if (reduceMotion.matches) {
+    scrapModal.classList.add('is-visible');
+    return;
+  }
+
+  // Фиксируем стартовое состояние, затем включаем переход.
+  void scrapModal.offsetWidth;
+  scrapModal.classList.add('is-visible');
+}
+
+function closeScrapModal() {
+  if (!scrapModal || !scrapModal.open || scrapModalClosing) return;
+
+  if (reduceMotion.matches || !scrapModal.classList.contains('is-visible')) {
+    scrapModal.classList.remove('is-visible');
+    scrapModal.close();
+    return;
+  }
+
+  scrapModalClosing = true;
+  scrapModal.classList.remove('is-visible');
+
+  let fallback = 0;
+  const finish = (event) => {
+    if (event && (event.target !== scrapModal || event.propertyName !== 'opacity')) return;
+    scrapModal.removeEventListener('transitionend', finish);
+    window.clearTimeout(fallback);
+    scrapModalClosing = false;
+    if (scrapModal.open) scrapModal.close();
+  };
+
+  scrapModal.addEventListener('transitionend', finish);
+  fallback = window.setTimeout(() => finish(), MODAL_ANIMATION_MS + 50);
+}
+
+document.querySelectorAll('[data-open-modal]').forEach((trigger) => {
+  trigger.addEventListener('click', () => {
+    if (trigger.getAttribute('data-open-modal') === 'scrap-modal') {
+      openScrapModal();
+    }
+  });
+});
+
+if (scrapModal) {
+  scrapModal.addEventListener('cancel', (event) => {
+    event.preventDefault();
+    closeScrapModal();
+  });
+
+  scrapModal.addEventListener('click', (event) => {
+    if (event.target === scrapModal) closeScrapModal();
+  });
+
+  const closeButton = scrapModal.querySelector('[data-modal-close]');
+  if (closeButton) {
+    closeButton.addEventListener('click', () => closeScrapModal());
+  }
+
+  scrapModal.addEventListener('close', () => {
+    scrapModalClosing = false;
+    scrapModal.classList.remove('is-visible');
+  });
+}
