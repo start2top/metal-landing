@@ -105,3 +105,71 @@ if (scrapModal) {
     scrapModal.classList.remove('is-visible');
   });
 }
+
+// =========================================
+// 4. СКРОЛЛ-СЦЕНЫ «КАК ЭТО РАБОТАЕТ»
+// =========================================
+const howSection = document.querySelector('.how-scroll');
+const howPin = document.querySelector('.how-pin');
+const howSteps = document.querySelectorAll('.how-step');
+const howScenes = document.querySelectorAll('.how-scene');
+
+function setHowStep(id) {
+  howSteps.forEach((step) => {
+    const active = step.dataset.step === id;
+    step.classList.toggle('is-current', active);
+    if (active) step.setAttribute('aria-current', 'step');
+    else step.removeAttribute('aria-current');
+  });
+  howScenes.forEach((scene) => {
+    scene.classList.toggle('is-active', scene.dataset.scene === id);
+  });
+}
+
+function howProgress() {
+  const start = howSection.getBoundingClientRect().top + window.scrollY;
+  const distance = howSection.offsetHeight - howPin.offsetHeight;
+  if (distance <= 0) return 0;
+  return Math.min(1, Math.max(0, (window.scrollY - start) / distance));
+}
+
+function updateHowStep() {
+  if (!howSteps.length || !howSection || !howPin) return;
+  const progress = howProgress();
+  const index = progress >= 1 ? howSteps.length - 1 : Math.floor(progress * howSteps.length);
+  setHowStep(howSteps[index].dataset.step);
+}
+
+if (howSteps.length && howSection && howPin) {
+  let howScheduled = false;
+  const requestHowUpdate = () => {
+    if (howScheduled) return;
+    howScheduled = true;
+    requestAnimationFrame(() => {
+      howScheduled = false;
+      updateHowStep();
+    });
+  };
+
+  updateHowStep();
+  window.addEventListener('scroll', requestHowUpdate, { passive: true });
+  window.addEventListener('resize', requestHowUpdate);
+
+  howSteps.forEach((step, index) => {
+    const showStep = () => {
+      const start = howSection.getBoundingClientRect().top + window.scrollY;
+      const distance = howSection.offsetHeight - howPin.offsetHeight;
+      const top = start + (distance * index) / howSteps.length + 4;
+      window.scrollTo({
+        top,
+        behavior: reduceMotion.matches ? 'auto' : 'smooth'
+      });
+    };
+    step.addEventListener('click', showStep);
+    step.addEventListener('keydown', (event) => {
+      if (event.key !== 'Enter' && event.key !== ' ') return;
+      event.preventDefault();
+      showStep();
+    });
+  });
+}

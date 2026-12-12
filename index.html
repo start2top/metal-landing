@@ -155,24 +155,112 @@
     </section>
 
     <section id="how-it-works" class="how-it-works" aria-labelledby="how-heading">
+      <div class="how-scroll">
+      <div class="how-pin">
       <h2 id="how-heading" class="reveal">Как это работает</h2>
-      <ol class="step-list">
-        <li class="step-card reveal">
-          <span class="step-number">1</span>
-          <h3>Оставьте заявку</h3>
-          <p>Позвоните или заполните форму. Назовём ориентир по цене и согласуем удобное время.</p>
-        </li>
-        <li class="step-card reveal">
-          <span class="step-number">2</span>
-          <h3>Привезите лом</h3>
-          <p>Приезжайте на пункт приёма или закажите вывоз. Разгрузим и взвесим вместе с вами.</p>
-        </li>
-        <li class="step-card reveal">
-          <span class="step-number">3</span>
-          <h3>Получите оплату</h3>
-          <p>Рассчитаемся на месте: наличными или на карту. Документы оформим сразу.</p>
-        </li>
-      </ol>
+      <div class="how-stage">
+        <ol class="how-steps">
+          <li class="how-step is-current" data-step="1" tabindex="0" aria-current="step">
+            <span class="how-step-index">01</span>
+            <div class="how-step-body">
+              <h3>Оставьте заявку</h3>
+              <p>Позвоните или заполните форму. Назовём ориентир по цене и согласуем удобное время.</p>
+            </div>
+          </li>
+          <li class="how-step" data-step="2" tabindex="0">
+            <span class="how-step-index">02</span>
+            <div class="how-step-body">
+              <h3>Привезите лом</h3>
+              <p>Приезжайте на пункт приёма или закажите вывоз. Разгрузим и взвесим вместе с вами.</p>
+            </div>
+          </li>
+          <li class="how-step" data-step="3" tabindex="0">
+            <span class="how-step-index">03</span>
+            <div class="how-step-body">
+              <h3>Получите оплату</h3>
+              <p>Рассчитаемся на месте: наличными или на карту. Документы оформим сразу.</p>
+            </div>
+          </li>
+        </ol>
+        <div class="how-visual" aria-hidden="true">
+          <div class="how-scene is-active" data-scene="1">
+            <div class="how-model">
+              <svg class="how-svg" viewBox="0 0 360 360">
+                <ellipse cx="180" cy="292" rx="78" ry="14" fill="rgba(123,92,255,0.28)"/>
+                <path d="M214 78h28l18 16v168l-18 16h-28V78z" fill="#1a1533"/>
+                <path d="M118 78h96l28 16H146L118 78z" fill="#322a58"/>
+                <rect x="118" y="78" width="124" height="200" rx="18" fill="#100e1c" stroke="#7B5CFF" stroke-width="2"/>
+                <rect x="132" y="104" width="96" height="132" rx="8" fill="#161228"/>
+                <rect class="how-line how-line-a" x="146" y="122" width="68" height="8" rx="4" fill="#7B5CFF"/>
+                <rect class="how-line how-line-b" x="146" y="140" width="48" height="6" rx="3" fill="#3d3566"/>
+                <rect class="how-line how-line-c" x="146" y="154" width="58" height="6" rx="3" fill="#3d3566"/>
+                <rect class="how-send" x="146" y="196" width="68" height="22" rx="11" fill="#7B5CFF"/>
+                <circle class="how-ping" cx="214" cy="96" r="7" fill="#A87CFF"/>
+              </svg>
+            </div>
+          </div>
+          <div class="how-scene" data-scene="2">
+            <div class="how-model">
+              <svg class="how-svg" viewBox="0 0 360 360">
+                <ellipse cx="180" cy="286" rx="110" ry="16" fill="rgba(123,92,255,0.28)"/>
+                <path d="M78 196h168l22-28V132l-22-16H168l-18 28H78v52z" fill="#1a1533"/>
+                <path d="M78 148h72l18-28h78l22 16-22 12H96l-18 0z" fill="#322a58"/>
+                <path d="M168 132h78l22 16v36h-22l-18 28h-60V132z" fill="#241c42"/>
+                <path d="M186 146h48l14 12v16h-62V146z" fill="#7B5CFF" opacity="0.85"/>
+                <g class="how-scrap">
+                  <rect x="92" y="158" width="18" height="28" rx="2" fill="#A87CFF" transform="rotate(-8 101 172)"/>
+                  <rect x="114" y="150" width="16" height="36" rx="2" fill="#c4b6ff" transform="rotate(6 122 168)"/>
+                  <rect x="132" y="156" width="20" height="30" rx="2" fill="#7B5CFF" transform="rotate(-4 142 171)"/>
+                </g>
+                <g transform="translate(118 214)">
+                  <g class="how-wheel">
+                    <circle r="22" fill="#100e1c" stroke="#7B5CFF" stroke-width="3"/>
+                    <circle r="6" fill="#A87CFF"/>
+                    <path d="M0-14v28M-14 0h28" stroke="#A87CFF" stroke-width="2"/>
+                  </g>
+                </g>
+                <g transform="translate(214 214)">
+                  <g class="how-wheel">
+                    <circle r="22" fill="#100e1c" stroke="#7B5CFF" stroke-width="3"/>
+                    <circle r="6" fill="#A87CFF"/>
+                    <path d="M0-14v28M-14 0h28" stroke="#A87CFF" stroke-width="2"/>
+                  </g>
+                </g>
+              </svg>
+            </div>
+          </div>
+          <div class="how-scene" data-scene="3">
+            <div class="how-model">
+              <svg class="how-svg" viewBox="0 0 360 360">
+                <ellipse cx="180" cy="292" rx="96" ry="15" fill="rgba(123,92,255,0.28)"/>
+                <path d="M96 168h150l24-22V92l-24-16H120L96 92v76z" fill="#1a1533"/>
+                <path d="M96 92h24l24-16h126l24 16H120L96 92z" fill="#322a58"/>
+                <rect x="96" y="108" width="168" height="100" rx="12" fill="#100e1c" stroke="#7B5CFF" stroke-width="2"/>
+                <rect x="112" y="124" width="36" height="28" rx="4" fill="#A87CFF"/>
+                <path class="how-shine" d="M168 124h72" stroke="#7B5CFF" stroke-width="6" stroke-linecap="round"/>
+                <path d="M168 144h48" stroke="#3d3566" stroke-width="6" stroke-linecap="round"/>
+                <g class="how-coin how-coin-a">
+                  <ellipse cx="112" cy="236" rx="22" ry="22" fill="#7B5CFF"/>
+                  <ellipse cx="112" cy="232" rx="22" ry="22" fill="#A87CFF"/>
+                  <text x="112" y="238" text-anchor="middle" fill="#100e1c" font-size="16" font-weight="700">₽</text>
+                </g>
+                <g class="how-coin how-coin-b">
+                  <ellipse cx="168" cy="248" rx="22" ry="22" fill="#5b43d6"/>
+                  <ellipse cx="168" cy="244" rx="22" ry="22" fill="#7B5CFF"/>
+                  <text x="168" y="250" text-anchor="middle" fill="#fff" font-size="16" font-weight="700">₽</text>
+                </g>
+                <g class="how-doc">
+                  <rect x="214" y="210" width="64" height="78" rx="6" fill="#161228" stroke="#7B5CFF" stroke-width="2"/>
+                  <path d="M232 236h28M232 250h20" stroke="#3d3566" stroke-width="4" stroke-linecap="round"/>
+                  <path class="how-check" d="M230 272l8 8 16-18" fill="none" stroke="#A87CFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                </g>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+      </div>
+      </div>
     </section>
 
     <section id="contact-form" class="contact-form" aria-labelledby="contact-form-heading">
