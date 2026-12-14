@@ -174,3 +174,46 @@ if (howSteps.length && howSection && howPin) {
     });
   });
 }
+
+// =========================================
+// 5. ОТПРАВКА ЗАЯВОК В TELEGRAM
+// =========================================
+document.querySelectorAll('form.form').forEach((form) => {
+  const button = form.querySelector('button[type="submit"]');
+  const status = document.createElement('p');
+  status.className = 'form-status';
+  status.setAttribute('role', 'status');
+  status.hidden = true;
+  button.insertAdjacentElement('beforebegin', status);
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    status.hidden = true;
+    status.classList.remove('is-ok', 'is-error');
+    button.disabled = true;
+    const label = button.textContent;
+    button.textContent = 'Отправляем…';
+
+    try {
+      const response = await fetch(form.action, {
+        method: 'POST',
+        headers: { 'X-Requested-With': 'fetch' },
+        body: new FormData(form),
+      });
+      const data = await response.json().catch(() => null);
+      const ok = response.ok && data && data.ok;
+      status.textContent = (data && data.message) || (ok
+        ? 'Заявка отправлена. Перезвоним в течение 15 минут.'
+        : 'Не удалось отправить заявку. Позвоните нам: +7 (495) 780-45-21.');
+      status.classList.add(ok ? 'is-ok' : 'is-error');
+      if (ok) form.reset();
+    } catch (error) {
+      status.textContent = 'Не удалось отправить заявку. Позвоните нам: +7 (495) 780-45-21.';
+      status.classList.add('is-error');
+    }
+
+    status.hidden = false;
+    button.disabled = false;
+    button.textContent = label;
+  });
+});

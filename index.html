@@ -303,7 +303,8 @@
     <section id="contact-form" class="contact-form" aria-labelledby="contact-form-heading">
       <h2 id="contact-form-heading" class="reveal">Оставьте заявку</h2>
       <p class="section-lead reveal">Перезвоним в течение 15 минут, уточним объём и скажем, сколько вы получите.</p>
-      <form class="form reveal" action="#" method="post">
+      <form class="form reveal" action="send.php" method="post">
+        <input type="hidden" name="form_source" value="page">
         <div class="form-field">
           <label class="form-label" for="name">Имя</label>
           <input class="form-input" type="text" id="name" name="name" placeholder="Как к вам обращаться" required>
@@ -365,7 +366,8 @@
     <div class="modal-body">
       <h2 id="scrap-modal-title">Сдать лом</h2>
       <p class="section-lead">Перезвоним в течение 15 минут, уточним объём и скажем, сколько вы получите.</p>
-      <form class="form modal-form" action="#" method="post">
+      <form class="form modal-form" action="send.php" method="post">
+        <input type="hidden" name="form_source" value="modal">
         <div class="form-field">
           <label class="form-label" for="modal-name">Имя</label>
           <input class="form-input" type="text" id="modal-name" name="name" placeholder="Как к вам обращаться" required>
